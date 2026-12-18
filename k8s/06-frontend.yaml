@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/saksham-2428/food-ordering-frontend:latest
+          image: 2428cseaiml1843/food-ordering-frontend:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80

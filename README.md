@@ -13,8 +13,8 @@
   - [frontend/Dockerfile](frontend/Dockerfile) — Node 20 Alpine Angular 18 build stage, `nginx:1.27-alpine` runtime stage proxying `/api/` and `/actuator/` to `backend:8080`.
   - [docker-compose.yml](docker-compose.yml) — Local multi-container stack (`mysql`, `backend`, `frontend`).
 - **Container Images:**
-  - `ghcr.io/saksham-2428/food-ordering-backend:v2`
-  - `ghcr.io/saksham-2428/food-ordering-frontend:latest`
+  - `2428cseaiml1843/food-ordering-backend:v2` (https://hub.docker.com/r/2428cseaiml1843/food-ordering-backend)
+  - `2428cseaiml1843/food-ordering-frontend:latest` (https://hub.docker.com/r/2428cseaiml1843/food-ordering-frontend)
 - **Kubernetes Manifests (`food-ordering` Namespace):**
   - [k8s/00-namespace.yaml](k8s/00-namespace.yaml) — `food-ordering` Namespace
   - [k8s/01-configmap.yaml](k8s/01-configmap.yaml) — `food-ordering-config` ConfigMap (`MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `SERVER_PORT`, `SPRING_DATASOURCE_URL`)
@@ -38,8 +38,10 @@
 
 ### 1. Build Images
 ```bash
-docker build -t ghcr.io/saksham-2428/food-ordering-backend:v2 ./backend
-docker build -t ghcr.io/saksham-2428/food-ordering-frontend:latest ./frontend
+docker build -t 2428cseaiml1843/food-ordering-backend:v2 ./backend
+docker build -t 2428cseaiml1843/food-ordering-frontend:latest ./frontend
+docker push 2428cseaiml1843/food-ordering-backend:v2
+docker push 2428cseaiml1843/food-ordering-frontend:latest
 ```
 
 ### 2. Deploy Application & Monitoring to Kubernetes
